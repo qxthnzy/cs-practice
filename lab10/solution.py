@@ -65,3 +65,33 @@ def transpose_matrix(
     arr = np.asarray(matrix)
 
     return arr.T.tolist()
+
+# Решение системы линейных уравнений
+def solve_system(
+    matrix: list[list[float]],
+    vector: list[float]
+) -> list[float]:
+    a = np.asarray(matrix, dtype=float)
+    b = np.asarray(vector, dtype=float)
+
+    result = np.linalg.solve(a, b)
+
+    return np.round(result, 6).tolist()
+
+
+# Среднее значение по последней оси тензора
+def tensor_channel_mean(tensor: list) -> list:
+    arr = np.asarray(tensor, dtype=float)
+
+    return arr.mean(axis=-1).tolist()
+
+
+# Евклидово расстояние между точками
+def point_distance(
+    first: list[float],
+    second: list[float]
+) -> float:
+    a = np.asarray(first, dtype=float)
+    b = np.asarray(second, dtype=float)
+
+    return round(float(np.linalg.norm(a - b)), 6)
