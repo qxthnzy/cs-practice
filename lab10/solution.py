@@ -35,3 +35,33 @@ def replace_rectangle(
     arr[row_start:row_stop, column_start:column_stop] = value
 
     return arr.tolist()
+
+# Умножение матрицы на вектор
+def matrix_vector_product(
+    matrix: list[list[float]],
+    vector: list[float]
+) -> list[float]:
+    arr = np.asarray(matrix)
+    vec = np.asarray(vector)
+
+    return (arr @ vec).tolist()
+
+
+# Матричное умножение
+def matrix_multiply(
+    left: list[list[float]],
+    right: list[list[float]]
+) -> list[list[float]]:
+    a = np.asarray(left)
+    b = np.asarray(right)
+
+    return (a @ b).tolist()
+
+
+# Транспонирование матрицы
+def transpose_matrix(
+    matrix: list[list[float]]
+) -> list[list[float]]:
+    arr = np.asarray(matrix)
+
+    return arr.T.tolist()
