@@ -32,3 +32,34 @@ def plot_by_year(tracks):
     ax.grid(alpha=0.25)
 
     save_chart(fig, "by_year.png")
+
+
+def plot_by_genre(tracks):
+    """Строит столбчатую диаграмму по жанрам."""
+    groups = group_tracks(tracks, "genre")
+
+    genres = sorted(
+        groups,
+        key=lambda genre: len(groups[genre]),
+        reverse=True
+    )[:10]
+
+    values = [
+        average_duration(groups[genre])
+        for genre in genres
+    ]
+
+    fig, ax = plt.subplots(figsize=(12, 6))
+
+    ax.bar(genres, values, color="#2563eb")
+    ax.set_title("Средняя длительность по 10 наиболее представленным жанрам")
+    ax.set_xlabel("Жанр")
+    ax.set_ylabel("Средняя длительность, с")
+    ax.set_ylim(bottom=0)
+    ax.tick_params(axis="x", labelrotation=35)
+
+    plt.setp(ax.get_xticklabels(), ha="right")
+
+    ax.grid(axis="y", alpha=0.25)
+
+    save_chart(fig, "by_genre.png")
