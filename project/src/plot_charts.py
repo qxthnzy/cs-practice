@@ -78,3 +78,39 @@ def plot_histogram(tracks):
     ax.grid(axis="y", alpha=0.25)
 
     save_chart(fig, "histogram.png")
+
+
+def plot_scatter(tracks):
+    """Строит зависимость длительности композиции от темпа."""
+    valid_tracks = [
+        track for track in tracks
+        if track["bpm"] is not None
+    ]
+
+    bpm = [track["bpm"] for track in valid_tracks]
+    durations = [track["duration"] for track in valid_tracks]
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+
+    ax.scatter(bpm, durations, color="#7c3aed", alpha=0.5)
+    ax.set_title("Связь темпа и длительности композиций")
+    ax.set_xlabel("Темп, BPM")
+    ax.set_ylabel("Длительность, с")
+    ax.grid(alpha=0.25)
+
+    save_chart(fig, "scatter.png")
+
+
+def main():
+    tracks = load_data()
+
+    plot_by_year(tracks)
+    plot_by_genre(tracks)
+    plot_histogram(tracks)
+    plot_scatter(tracks)
+
+    print("Все четыре графика сохранены в charts/")
+
+
+if __name__ == "__main__":
+    main()
