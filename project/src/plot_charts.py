@@ -63,3 +63,18 @@ def plot_by_genre(tracks):
     ax.grid(axis="y", alpha=0.25)
 
     save_chart(fig, "by_genre.png")
+
+
+def plot_histogram(tracks):
+    """Строит распределение длительности композиций."""
+    values = [track["duration"] for track in tracks]
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+
+    ax.hist(values, bins=15, color="#16a34a", edgecolor="white")
+    ax.set_title("Распределение длительности композиций")
+    ax.set_xlabel("Длительность, с")
+    ax.set_ylabel("Количество композиций")
+    ax.grid(axis="y", alpha=0.25)
+
+    save_chart(fig, "histogram.png")
